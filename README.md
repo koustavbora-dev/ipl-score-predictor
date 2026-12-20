@@ -2,7 +2,7 @@
 
 Predicts the **final first-innings score** of an IPL match from the live match situation, using machine learning trained on ball-by-ball data from 1,000+ IPL matches.
 
-🔗 **Live app:** https://ipl-score-predictor-nncfuitqumad3kbw9z2pvc.streamlit.app
+🔗 **Live app:** https://ipl-score-predictor-kb.streamlit.app
 
 ![App screenshot](Screenshot%202026-12-21%20021026.png)
 ## 📊 Results (on matches the model never saw)
