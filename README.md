@@ -1,1 +1,50 @@
-YOUR-APP-LINK
+# 🏏 IPL Score Predictor
+
+Predicts the **final first-innings score** of an IPL match from the live match situation, using machine learning trained on ball-by-ball data from 1,000+ IPL matches.
+
+🔗 **Live app:** YOUR-APP-LINK
+
+## 📊 Results (on matches the model never saw)
+
+| Metric | Result |
+|---|---|
+| Average error | **13.7 runs** |
+| Predictions within 10 runs | 50% |
+| Predictions within 20 runs | 76% |
+
+Accuracy improves as the innings goes on:
+
+| Predicting at | Average error |
+|---|---|
+| Overs 5–10 | 19.3 runs |
+| Overs 10–15 | 14.0 runs |
+| Overs 15–20 | **8.0 runs** |
+
+## ⚙️ How it works
+
+1. **Data:** ball-by-ball IPL data from [Cricsheet](https://cricsheet.org)
+2. **Cleaning:** merged renamed teams (e.g. Delhi Daredevils → Delhi Capitals) and duplicate venue names
+3. **Features:** current score, wickets, run rate, overs bowled, runs and wickets in the last 5 overs (momentum), venue, teams and season year
+4. **Model:** Gradient Boosting (`HistGradientBoostingRegressor`), tested against a Linear Regression baseline
+5. **Fair testing:** train/test split by match, so the model never sees any ball from a test match
+6. **App:** built with Streamlit
+
+## 🔍 Interesting findings
+
+- Adding the **season year** reduced the error from 14.3 to 13.7 runs. The model learned on its own that modern IPL scores are higher.
+- Adding extra short-term momentum features made the model **worse** (14.6 runs), so they were removed. More features don't always help.
+
+## ⚠️ Limitations
+
+- Doesn't know **which players** are batting or bowling
+- Doesn't consider pitch, weather or impact-player substitutions
+
+## 🚀 Future improvements
+
+- Add player strength (batter and bowler career stats)
+- Live win-probability graph
+- Explain each prediction (why the model predicted that score)
+
+## 🛠️ Tech stack
+
+Python · Pandas · scikit-learn · Streamlit · Google Colab
