@@ -4,7 +4,7 @@ Predicts the **final first-innings score** of an IPL match from the live match s
 
 🔗 **Live app:** https://ipl-score-predictor-nncfuitqumad3kbw9z2pvc.streamlit.app
 
-![App screenshot](screenshot.png)
+![App screenshot](Screenshot.png)
 
 ## 📊 Results (on matches the model never saw)
 
