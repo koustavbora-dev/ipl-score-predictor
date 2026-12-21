@@ -5,6 +5,7 @@ Predicts the **final first-innings score** of an IPL match from the live match s
 🔗 **Live app:** https://ipl-score-predictor-kb.streamlit.app
 
 ![App screenshot](Screenshot%202026-12-21%20021026.png)
+
 ## 📊 Results (on matches the model never saw)
 
 | Metric | Result |
@@ -35,14 +36,25 @@ Accuracy improves as the innings goes on:
 - Adding the **season year** reduced the error from 14.3 to 13.7 runs. The model learned on its own that modern IPL scores are higher.
 - Adding extra short-term momentum features made the model **worse** (14.6 runs), so they were removed. More features don't always help.
 
+## 🧪 Experiments (5-fold cross-validation)
+
+| Features | Average error |
+|---|---|
+| Base model | 13.74 runs |
+| + Batter strength (strike rate & experience of the two batters at the crease) | 13.69 runs |
+| + Pitch proxy (venue's average score over its last 10 matches) | 13.96 runs |
+| + Both | 13.88 runs |
+
+Player strength helped only slightly, and the pitch proxy made results worse, so the deployed app keeps the simpler base model. Player stats are calculated only from matches *before* each game, to avoid data leakage.
+
 ## ⚠️ Limitations
 
-- Doesn't know **which players** are batting or bowling
+- Doesn't use **which players** are batting or bowling in the live app (tested; gain was too small)
 - Doesn't consider pitch, weather or impact-player substitutions
 
 ## 🚀 Future improvements
 
-- Add player strength (batter and bowler career stats)
+- Batting depth: strength of the batters still to come
 - Live win-probability graph
 - Explain each prediction (why the model predicted that score)
 
