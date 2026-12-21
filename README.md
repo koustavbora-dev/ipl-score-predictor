@@ -58,6 +58,24 @@ Player strength helped only slightly, and the pitch proxy made results worse, so
 - Live win-probability graph
 - Explain each prediction (why the model predicted that score)
 
+## 💻 Run it yourself
+
+```bash
+pip install -r requirements.txt
+python train.py          # downloads the data, tests the model, saves cricket_model.pkl
+streamlit run app.py     # opens the app in your browser
+```
+
+| File | What it does |
+|---|---|
+| `train.py` | Data download, cleaning, features, evaluation and model training |
+| `app.py` | The Streamlit web app |
+| `cricket_model.pkl` | The trained model used by the app |
+
 ## 🛠️ Tech stack
 
 Python · Pandas · scikit-learn · Streamlit · Google Colab
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
