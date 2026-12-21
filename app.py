@@ -27,33 +27,22 @@ batting = c1.selectbox("Batting team", teams)
 bowling = c2.selectbox("Bowling team", [t for t in teams if t != batting])
 venue = st.selectbox("Venue", bundle["venues"])
 
-c3, c4, c5 = st.columns(3)
-overs = c3.number_input("Overs done (e.g. 10.3)", min_value=5.0, max_value=19.5,
-                        value=10.0, step=0.1, format="%.1f")
-score = c4.number_input("Current score", min_value=0, value=85)
-wickets = c5.number_input("Wickets fallen", min_value=0, max_value=9, value=2)
+c3, c4 = st.columns(2)
+full_overs = c3.number_input("Overs completed", min_value=5, max_value=19, value=10)
+balls_in_over = c4.number_input("Balls in current over", min_value=0, max_value=5, value=0,
+                                help="0 to 5. After 6 balls the over is complete.")
 
-c6, c7 = st.columns(2)
-runs_last_5 = c6.number_input("Runs in last 5 overs", min_value=0, value=45)
-wickets_last_5 = c7.number_input("Wickets in last 5 overs", min_value=0, max_value=9, value=1)
+c5, c6 = st.columns(2)
+score = c5.number_input("Current score", min_value=0, max_value=400, value=85)
+wickets = c6.number_input("Wickets fallen", min_value=0, max_value=9, value=2)
+
+c7, c8 = st.columns(2)
+runs_last_5 = c7.number_input("Runs in last 5 overs", min_value=0, max_value=score,
+                              value=min(45, score))
+wickets_last_5 = c8.number_input("Wickets in last 5 overs", min_value=0, max_value=wickets,
+                                 value=min(1, wickets))
 
 if st.button("Predict final score 🎯"):
-    full_overs = int(overs)
-    balls_in_over = round((overs - full_overs) * 10)
-
-    problems = []
-    if balls_in_over > 5:
-        problems.append("Overs must end in .0 to .5 (an over has 6 balls), e.g. 10.5, not 10.7.")
-    if runs_last_5 > score:
-        problems.append("Runs in the last 5 overs can't be more than the current score.")
-    if wickets_last_5 > wickets:
-        problems.append("Wickets in the last 5 overs can't be more than total wickets fallen.")
-
-    if problems:
-        for p in problems:
-            st.error(p)
-        st.stop()
-
     balls = full_overs * 6 + balls_in_over
     row = pd.DataFrame([{
         "year": 2026,
